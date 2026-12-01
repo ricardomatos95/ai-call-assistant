@@ -1,0 +1,20 @@
+# Real calendar: relative dates, never expires. Uses CALENDAR from .env, or --calendar google.
+id = "live-it-ristorante"
+language = "it"
+timezone = "Europe/Rome"
+task_type = "reservation"
+business_name = "Ristorante"
+goal = "prenotare un tavolo per cena"
+duration_minutes = 120
+window_start = "today"
+window_end = "+7"
+earliest_hour = 19
+latest_hour = 21  # latest START time
+allow_weekends = true
+party_size = 2
+opening = "Vorrei prenotare un tavolo per due persone per cena, uno dei prossimi giorni, verso le otto e mezza."
+preferences = "verso le otto e mezza di sera; il prima possibile"
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefono = "$OWNER_PHONE"

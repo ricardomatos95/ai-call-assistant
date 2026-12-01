@@ -1,0 +1,19 @@
+id = "restaurant-dinner"
+timezone = "Europe/Lisbon"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+task_type = "reservation"
+business_name = "Restaurante O Pátio"
+goal = "reservar mesa para jantar"
+duration_minutes = 120
+window_start = "2026-11-13"
+window_end = "2026-11-14"
+earliest_hour = 19
+latest_hour = 21  # latest START time
+allow_weekends = true
+party_size = 2
+opening = "Queria reservar uma mesa para duas pessoas para sexta-feira, dia treze, às oito da noite."
+preferences = "sexta-feira por volta das oito da noite; sábado serve como alternativa; esplanada se houver"
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefone = "$OWNER_PHONE"

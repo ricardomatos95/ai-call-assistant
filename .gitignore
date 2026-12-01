@@ -1,0 +1,24 @@
+# ---- Secrets and personal data: never commit these ----
+.env
+.env.*
+!.env.example
+secrets/
+voices/*
+!voices/.gitkeep
+logs/
+requests/
+data/*.json
+!data/mock_calendar.seed.json
+telephony/.env
+smart_turn_audio_log/
+
+# ---- Python / tooling ----
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

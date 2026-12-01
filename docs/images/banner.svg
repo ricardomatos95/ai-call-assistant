@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="AI Call Assistant: tell it what to book, it calls for you">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0b3b4f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="340" rx="24" fill="url(#bg)"/>
+  <circle cx="1080" cy="80" r="140" fill="#38bdf8" opacity="0.18" filter="url(#soft)"/>
+  <circle cx="900" cy="300" r="120" fill="#a78bfa" opacity="0.18" filter="url(#soft)"/>
+
+  <text x="64" y="132" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#f8fafc">AI Call Assistant</text>
+  <text x="66" y="182" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#cbd5e1">Tell it what to book. It finds the number, calls in your voice,</text>
+  <text x="66" y="214" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#cbd5e1">checks your calendar, and reports back.</text>
+  <rect x="66" y="246" width="240" height="4" rx="2" fill="url(#accent)"/>
+  <text x="66" y="290" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="17" fill="#94a3b8">Pipecat · Whisper · Claude / local LLM · Pocket-TTS · Google Calendar · Telegram</text>
+
+  <!-- chat bubble -->
+  <g transform="translate(820 110)">
+    <rect x="0" y="0" width="118" height="78" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M24 78 L18 100 L44 78 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="20" y="22" width="78" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="20" y="40" width="56" height="8" rx="4" fill="#64748b"/>
+  </g>
+  <!-- arrow -->
+  <path d="M952 150 h44" stroke="#64748b" stroke-width="3" stroke-dasharray="6 6"/>
+  <!-- phone with waves -->
+  <g transform="translate(1008 96)">
+    <rect x="0" y="0" width="64" height="112" rx="14" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="22" y="10" width="20" height="4" rx="2" fill="#475569"/>
+    <path d="M18 56 q6 -10 0 -20 M30 62 q12 -16 0 -32 M42 68 q18 -22 0 -44" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" transform="translate(4 0)"/>
+  </g>
+  <!-- arrow -->
+  <path d="M1084 150 h40" stroke="#64748b" stroke-width="3" stroke-dasharray="6 6"/>
+  <!-- calendar check -->
+  <g transform="translate(1134 104)">
+    <rect x="0" y="0" width="92" height="92" rx="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <rect x="0" y="0" width="92" height="24" rx="16" fill="#34d399" opacity="0.35"/>
+    <path d="M26 56 l14 14 l26 -30" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

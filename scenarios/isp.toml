@@ -1,0 +1,19 @@
+id = "isp-wifi-outage"
+timezone = "Europe/Lisbon"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+task_type = "support"
+business_name = "Apoio ao Cliente do operador de internet"
+goal = "reportar uma avaria: a internet cai várias vezes por dia desde segunda-feira"
+duration_minutes = 120
+window_start = "2026-11-06"
+window_end = "2026-11-14"
+earliest_hour = 9
+latest_hour = 19
+preferences = "se for preciso visita técnica, de preferência de manhã"
+notes = "O router já foi reiniciado duas vezes. As luzes ficam a piscar a vermelho quando a ligação cai. Se perguntarem por pagamentos ou mudar de tarifário, recusa educadamente."
+
+[allowed_details]
+nome = "$OWNER_NAME"
+"número de cliente" = "123456789"
+"morada da instalação" = "Rua Exemplo 1, Lisboa"
+telefone = "$OWNER_PHONE"

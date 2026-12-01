@@ -1,0 +1,20 @@
+# Real calendar, in English (ElevenLabs voice). Relative dates, never expires.
+id = "live-en-restaurant"
+language = "en"
+task_type = "reservation"
+business_name = "The Restaurant"
+goal = "book a table for dinner"
+duration_minutes = 120
+window_start = "today"
+window_end = "+7"
+earliest_hour = 19
+latest_hour = 21
+allow_weekends = true
+party_size = 2
+tts = "elevenlabs"
+opening = "I'd like to book a table for two for dinner one of the next few evenings, ideally around half past eight."
+preferences = "around half past eight in the evening; the sooner the better"
+
+[allowed_details]
+name = "$OWNER_NAME"
+phone = "$OWNER_PHONE"

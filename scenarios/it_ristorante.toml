@@ -1,0 +1,20 @@
+id = "it-ristorante-cena"
+language = "it"
+timezone = "Europe/Rome"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+task_type = "reservation"
+business_name = "Trattoria Il Girasole"
+goal = "prenotare un tavolo per cena"
+duration_minutes = 120
+window_start = "2026-11-13"
+window_end = "2026-11-14"
+earliest_hour = 19
+latest_hour = 21  # latest START time (reservations limit the start, not the end)
+allow_weekends = true
+party_size = 2
+opening = "Vorrei prenotare un tavolo per due persone per venerdì tredici novembre, alle otto e mezza di sera."
+preferences = "venerdì verso le otto e mezza di sera; sabato va bene come alternativa; tavolo all'aperto se possibile"
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefono = "$OWNER_PHONE"

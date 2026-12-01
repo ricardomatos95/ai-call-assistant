@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Call Assistant</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007aff'/%3E%3Cpath fill='white' d='M24 14c2 0 3 1 4 3l3 7c1 2 0 4-1 5l-3 2c2 5 6 9 11 11l2-3c1-1 3-2 5-1l7 3c2 1 3 2 3 4v5c0 3-2 5-5 5C29 55 9 35 9 18c0-3 2-4 5-4z'/%3E%3C/svg%3E">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M6.6 3.5c.6 0 1 .3 1.3.9l1.4 3.1c.3.7.1 1.4-.4 1.9l-1.3 1.1a12 12 0 0 0 5.9 5.9l1.1-1.3c.5-.5 1.2-.7 1.9-.4l3.1 1.4c.6.3.9.7.9 1.3v2.4c0 1.2-.9 2.1-2.1 2C10.300 20 4 13.700 3.300 5.600c-.1-1.200.8-2.100 2-2.100z"/></svg></div>
+    <div><div class="brand-name">AI Call Assistant</div><div class="brand-sub">Books things by phone</div></div>
+  </div>
+  <nav>
+    <button class="nav-item active" data-view="call"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 9a7 7 0 0 1-6 6.9V21h-2v-2.100A7 7 0 0 1 5 12h2a5 5 0 0 0 10 0z"/></svg>Call</button>
+    <button class="nav-item" data-view="sessions"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg>Sessions</button>
+    <button class="nav-item" data-view="evaluate"><svg viewBox="0 0 24 24"><path d="M5 19V9h3v10zm5.5 0V5h3v14zM16 19v-7h3v7z"/></svg>Evaluate</button>
+    <button class="nav-item" data-view="settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm8.4 2.300-2-.4a6.800 6.800 0 0 0-.7-1.600l1.100-1.700-1.900-1.900-1.700 1.100c-.5-.3-1-.5-1.600-.7l-.4-2h-2.600l-.4 2c-.6.2-1.100.4-1.600.7L6.900 5.200 5 7.100l1.100 1.700c-.3.500-.5 1-.7 1.600l-2 .4v2.600l2 .4c.2.600.4 1.100.7 1.600L5 17.100 6.900 19l1.700-1.100c.5.300 1 .5 1.600.7l.4 2h2.600l.4-2c.6-.2 1.100-.4 1.600-.7l1.700 1.100 1.900-1.900-1.100-1.700c.3-.5.5-1 .7-1.600l2-.4z"/></svg>Settings</button>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="run-pill" id="runPill"><span class="dot"></span><span id="runPillText">Idle</span></div>
+    <div class="foot-line" id="ollamaLine">Checking Ollama…</div>
+  </div>
+</aside>
+
+<main>
+  <!-- ======================= CALL ======================= -->
+  <section class="view active" id="view-call">
+    <div class="call-grid">
+      <div class="setup">
+        <header class="pane-head"><h1>New call</h1><p class="muted">You play the business. The agent is the caller.</p></header>
+
+        <div class="group">
+          <div class="group-title">Scenario</div>
+          <div class="scenarios" id="scenarioList"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-title row"><span>Request</span><button class="link" id="reqToggle">Edit</button></div>
+          <div class="req-summary" id="reqSummary">…</div>
+          <div class="req-panel hidden" id="reqPanel">
+            <div class="req-grid">
+              <label>From<input id="rq_window_start" placeholder="e.g. +1 or 2026-11-20" spellcheck="false"></label>
+              <label>To<input id="rq_window_end" placeholder="e.g. +14" spellcheck="false"></label>
+              <label>Earliest hour<input id="rq_earliest_hour" type="number" min="0" max="23"></label>
+              <label><span id="rqLatestLabel">Latest hour</span><input id="rq_latest_hour" type="number" min="0" max="23"></label>
+              <label>People<input id="rq_party_size" type="number" min="1" max="30"></label>
+              <label>Duration (min)<input id="rq_duration_minutes" type="number" min="15" step="15"></label>
+            </div>
+            <label class="switch-row req-switch">
+              <span><span class="row-title">Weekends OK</span></span>
+              <span class="switch"><input type="checkbox" id="rq_allow_weekends"><span class="knob"></span></span>
+            </label>
+            <label class="req-full">Preferences<input id="rq_preferences" placeholder="e.g. Friday around 20:30" spellcheck="false"></label>
+            <label class="req-full">First sentence (said in code, after the greeting and AI disclosure)<textarea id="rq_opening" rows="3"></textarea></label>
+            <label class="req-full">Extra instructions for the agent (not read out)<textarea id="rq_notes" rows="2" placeholder="e.g. Only Friday works, don't accept Saturday. Ask for a table outside."></textarea></label>
+            <div class="req-actions"><button class="link" id="reqReset">Reset to scenario</button><span class="req-err" id="reqErr"></span></div>
+            <div class="req-prompt-title">What the agent is told about dates and times <span class="muted" id="reqClock"></span></div>
+            <pre class="req-prompt" id="reqPrompt"></pre>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title">Mode</div>
+          <div class="segmented" id="modeSeg">
+            <button data-v="voice" class="on">Voice</button>
+            <button data-v="phone">Phone</button>
+            <button data-v="iphone">iPhone</button>
+            <button data-v="text">Text</button>
+            <button data-v="script">Script</button>
+          </div>
+          <p class="hint" id="modeHint">Talk through your microphone. Use headphones.</p>
+          <div class="field hidden" id="numberField"><input id="numberInput" placeholder="Number to call, e.g. +39 06 555 0101" autocomplete="off" spellcheck="false"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-title">Brain</div>
+          <div class="segmented" id="providerSeg">
+            <button data-v="ollama" class="on">Local</button>
+            <button data-v="anthropic">Claude</button>
+            <button data-v="openai">OpenAI</button>
+            <button data-v="openrouter">OpenRouter</button>
+          </div>
+          <div class="field">
+            <input id="modelInput" list="modelList" placeholder="Model" autocomplete="off" spellcheck="false">
+            <datalist id="modelList"></datalist>
+          </div>
+          <p class="hint warn hidden" id="keyHint"></p>
+        </div>
+
+        <div class="group" id="voiceGroup">
+          <div class="group-title">Voice</div>
+          <div class="segmented" id="ttsSeg">
+            <button data-v="pocket" class="on">Your clone</button>
+            <button data-v="elevenlabs">ElevenLabs</button>
+          </div>
+          <p class="hint warn hidden" id="ttsHint"></p>
+        </div>
+
+        <div class="group">
+          <div class="group-title">Calendar</div>
+          <div class="segmented" id="calSeg">
+            <button data-v="mock" class="on">Practice</button>
+            <button data-v="google">Google</button>
+          </div>
+          <p class="hint" id="calHint"></p>
+          <label class="switch-row" id="resetRow">
+            <span><span class="row-title">Reset practice calendar</span><span class="row-sub">Start from the original calendar</span></span>
+            <span class="switch"><input type="checkbox" id="resetToggle" checked><span class="knob"></span></span>
+          </label>
+        </div>
+
+        <button class="primary big" id="startBtn">Start call</button>
+
+        <div class="group cal-group">
+          <div class="group-title row">
+            <span id="calTitle">Practice calendar</span>
+            <button class="link" id="calResetBtn">Reset</button>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </div>
+
+      <div class="convo">
+        <header class="convo-head">
+          <div>
+            <div class="convo-title" id="convoTitle">No call yet</div>
+            <div class="convo-sub" id="convoSub">Pick a scenario and press Start.</div>
+          </div>
+          <div class="head-right">
+            <span class="timer" id="timer"></span>
+            <span class="badge hidden" id="outcomeBadge"></span>
+            <button class="ghost" id="logToggle" title="Show the raw log">Log</button>
+          </div>
+        </header>
+        <div class="messages" id="messages">
+          <div class="empty" id="emptyState">
+            <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm7 9a7 7 0 0 1-6 6.900V21h-2v-2.100A7 7 0 0 1 5 12h2a5 5 0 0 0 10 0z"/></svg></div>
+            <div class="empty-title">Ready when you are</div>
+            <div class="empty-sub">The conversation, calendar checks and timings will appear here live.</div>
+          </div>
+        </div>
+        <div class="summary-card hidden" id="summaryCard"></div>
+        <footer class="convo-foot">
+          <div class="listening hidden" id="listening"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="listeningText">Listening. Answer as the business.</span></div>
+          <form class="composer hidden" id="composer">
+            <input id="sayInput" placeholder="Type what the business says…" autocomplete="off">
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </footer>
+        <div class="console hidden" id="console"><div class="console-head"><span>Raw log</span><button class="link" id="consoleClose">Close</button></div><pre id="consoleBody"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SESSIONS ======================= -->
+  <section class="view" id="view-sessions">
+    <div class="split">
+      <div class="list-pane">
+        <header class="pane-head"><h1>Sessions</h1><p class="muted">Every call, newest first.</p></header>
+        <div class="session-list" id="sessionList"></div>
+      </div>
+      <div class="detail-pane" id="sessionDetail">
+        <div class="empty"><div class="empty-title">Select a session</div><div class="empty-sub">Its transcript, tool calls and timings will show here.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EVALUATE ======================= -->
+  <section class="view" id="view-evaluate">
+    <div class="scroll-pane">
+      <header class="pane-head"><h1>Evaluate models</h1><p class="muted">Replays the four practice calls against each model and scores them.</p></header>
+      <div class="card form-card">
+        <div class="form-row"><label>Brain</label>
+          <select id="evalProvider"><option value="">Local (Ollama)</option><option value="anthropic">Claude</option><option value="openai">OpenAI</option><option value="openrouter">OpenRouter</option></select></div>
+        <div class="form-row"><label>Models</label><input id="evalModels" placeholder="comma-separated" spellcheck="false"></div>
+        <div class="form-row"><label>Calls</label>
+          <select id="evalOnly"><option value="">All</option><option value="it_">Italian only</option><option value="dentist">PT dentist</option><option value="isp">PT internet provider</option><option value="it_ristorante">IT restaurant</option><option value="it_dentista">IT dentist</option><option value="en_">English restaurant</option></select></div>
+        <div class="form-row"><label>Runs each</label><input id="evalRuns" type="number" min="1" max="5" value="1"></div>
+        <div class="form-actions"><button class="primary" id="evalBtn">Run evaluation</button></div>
+      </div>
+      <div class="card hidden" id="evalLive"><div class="card-title">Progress</div><pre class="mono" id="evalConsole"></pre></div>
+      <div class="card"><div class="card-title">Results</div><div id="evalResults" class="muted">No evaluations yet.</div></div>
+    </div>
+  </section>
+
+  <!-- ======================= SETTINGS ======================= -->
+  <section class="view" id="view-settings">
+    <div class="scroll-pane">
+      <header class="pane-head row"><div><h1>Settings</h1><p class="muted">Saved to <code>.env</code>. Applies to the next call.</p></div>
+        <button class="primary" id="saveSettings">Save</button></header>
+      <div id="settingsForm"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast hidden" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

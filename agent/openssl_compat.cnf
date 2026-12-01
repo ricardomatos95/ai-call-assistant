@@ -1,0 +1,13 @@
+# Used by callagent (see agent/__init__.py). Newer OpenSSL (3.5+) sends a much larger TLS "hello"
+# (post-quantum key share). Some routers, VPNs and antivirus filters break on it, and Python then fails
+# with "[SSL] record layer failure". This keeps to the classic key exchanges every server supports.
+openssl_conf = openssl_init
+
+[openssl_init]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+Groups = X25519:secp256r1:secp384r1

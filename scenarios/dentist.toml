@@ -1,0 +1,18 @@
+id = "dentist-cleaning"
+timezone = "Europe/Lisbon"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+task_type = "appointment"
+business_name = "Clínica Dentária Sorriso"
+goal = "marcar uma consulta de higiene oral (limpeza)"
+duration_minutes = 45
+window_start = "2026-11-09"
+window_end = "2026-11-20"
+earliest_hour = 9
+latest_hour = 18
+preferences = "de preferência ao fim da tarde"
+opening = "Queria marcar uma consulta de higiene oral, de preferência ao fim da tarde, na próxima semana."
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefone = "$OWNER_PHONE"
+"já é cliente" = "sim"

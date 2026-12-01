@@ -1,0 +1,21 @@
+id = "en-restaurant-dinner"
+language = "en"
+timezone = "Europe/London"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+tts = "elevenlabs"  # this scenario uses the ElevenLabs voice (ELEVENLABS_VOICE_EN)
+task_type = "reservation"
+business_name = "The Green Fork"
+goal = "book a table for dinner"
+duration_minutes = 120
+window_start = "2026-11-13"
+window_end = "2026-11-14"
+earliest_hour = 19
+latest_hour = 21  # latest START time
+allow_weekends = true
+party_size = 2
+opening = "I'd like to book a table for two this Friday, the thirteenth, at half past eight in the evening."
+preferences = "Friday around half past eight; Saturday works as a backup; a quiet table if possible"
+
+[allowed_details]
+name = "$OWNER_NAME"
+phone = "$OWNER_PHONE"

@@ -1,0 +1,19 @@
+id = "it-dentista-pulizia"
+language = "it"
+timezone = "Europe/Rome"
+calendar = "mock"  # practice: fixed dates on the practice calendar
+task_type = "appointment"
+business_name = "Studio Dentistico Bianchi"
+goal = "prenotare una seduta di igiene orale (pulizia dei denti)"
+duration_minutes = 45
+window_start = "2026-11-09"
+window_end = "2026-11-20"
+earliest_hour = 9
+latest_hour = 18
+preferences = "preferibilmente nel tardo pomeriggio"
+opening = "Vorrei prenotare una seduta di igiene orale, preferibilmente nel tardo pomeriggio, la settimana prossima."
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefono = "$OWNER_PHONE"
+"è già paziente" = "no, prima visita"

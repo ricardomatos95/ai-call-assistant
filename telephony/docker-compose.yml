@@ -1,0 +1,20 @@
+# The phone system for callagent. Managed by `python -m agent.phone start|stop|status`,
+# which writes telephony/.env (EXTERNAL_IP, SIP_PASSWORD, AMI_SECRET) first.
+services:
+  asterisk:
+    build: .
+    image: callagent-asterisk:20
+    container_name: callagent-asterisk
+    restart: unless-stopped
+    environment:
+      EXTERNAL_IP: ${EXTERNAL_IP}
+      SIP_PASSWORD: ${SIP_PASSWORD}
+      AMI_SECRET: ${AMI_SECRET}
+    ports:
+      - "5060:5060/udp"                 # SIP: your softphone registers here
+      - "10000-10049:10000-10049/udp"   # RTP: the call audio to/from the softphone
+      - "127.0.0.1:5038:5038"           # AMI: only your Mac can place calls
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # AudioSocket connects back to the agent on your Mac
+    tty: true
+    stdin_open: true

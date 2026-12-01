@@ -1,0 +1,20 @@
+# Real calendar: no fixed dates, so it never expires. Uses CALENDAR from .env (set it to "google"),
+# or force it: python -m agent.bot scenarios/live_it_dentista.toml --calendar google
+id = "live-it-dentista"
+language = "it"
+timezone = "Europe/Rome"
+task_type = "appointment"
+business_name = "Studio Dentistico"
+goal = "prenotare una seduta di igiene orale (pulizia dei denti)"
+duration_minutes = 45
+window_start = "+1"   # from tomorrow...
+window_end = "+14"    # ...to two weeks from today
+earliest_hour = 9
+latest_hour = 19
+preferences = "preferibilmente nel tardo pomeriggio"
+opening = "Vorrei prenotare una seduta di igiene orale, preferibilmente nel tardo pomeriggio, nei prossimi giorni."
+
+[allowed_details]
+nome = "$OWNER_NAME"
+telefono = "$OWNER_PHONE"
+"è già paziente" = "no, prima visita"
